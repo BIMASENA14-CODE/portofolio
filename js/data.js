@@ -1,7 +1,152 @@
 /* Data portofolio. Ubah isi di sini, tampilan mengikuti. */
 window.PROJECTS = [
  {
+  "id": "promosi",
+  "rank": 1,
+  "lane": "bi",
+  "date": "2026-12",
+  "dateLabel": "Desember 2026",
+  "title": "Strategi Promosi Ritel",
+  "summary": "Apakah kampanye kupon benar-benar menambah belanja, kategori mana yang peka harga, dan ke mana anggaran diskon sebaiknya dialihkan. Dihitung dari 1,47 juta transaksi sebuah jaringan supermarket.",
+  "metric": "$33,7 → $2,4",
+  "metricNote": "selisih belanja penerima kampanye per minggu, setelah dibandingkan dengan pelanggan yang mirip. Uji plasebo memberi $2,2, jadi dampaknya belum terbukti.",
+  "tech": [
+   "DuckDB",
+   "SQL",
+   "Python",
+   "Tableau"
+  ],
+  "live": true,
+  "image": "assets/projects/promosi-dashboard.webp",
+  "facts": [
+   [
+    "Data",
+    "1,47 jt transaksi, 2.469 rumah tangga"
+   ],
+   [
+    "Metode",
+    "Doubly robust dan uji plasebo"
+   ],
+   [
+    "Alat",
+    "DuckDB, Python, Tableau"
+   ]
+  ],
+  "detail": {
+   "category": "Dashboard Tableau · Analitik Promosi Ritel",
+   "repo": "https://github.com/BIMASENA14-CODE/strategi-promosi-ritel",
+   "demo": "https://public.tableau.com/app/profile/bima.sena/viz/dashboard_promosi/4Hargadandiskon",
+   "demoLabel": "Buka dashboard Tableau",
+   "media": [
+    {
+     "src": "assets/projects/promosi-dashboard.webp",
+     "alt": "Dashboard Tableau Strategi Promosi Ritel",
+     "caption": "Dashboard Tableau: ke kategori mana diskon sebaiknya dipindah"
+    },
+    {
+     "src": "assets/projects/promosi-dampak.webp",
+     "alt": "Selisih belanja penerima kampanye setelah disetarakan",
+     "caption": "Selisih mentah $33,7 tinggal $2,4 setelah disetarakan, plasebo $2,2"
+    },
+    {
+     "src": "assets/projects/promosi-elastisitas.webp",
+     "alt": "Elastisitas harga tiap kategori",
+     "caption": "Kepekaan harga tiap kategori"
+    },
+    {
+     "src": "assets/projects/promosi-rencana.webp",
+     "alt": "Rencana pemindahan diskon antar kategori",
+     "caption": "Rencana diskon dengan anggaran tetap"
+    },
+    {
+     "src": "assets/projects/promosi-kupon.webp",
+     "alt": "Prediksi penukar kupon",
+     "caption": "Prediksi penukar kupon, AUC 0,81"
+    }
+   ],
+   "data": "The Complete Journey (84.51°, CC0): belanja 2.469 rumah tangga sepanjang 2017, 1,47 juta transaksi, 27 kampanye, kupon, display toko, dan brosur. Kualitas data dicek di DuckDB sebelum dianalisis.",
+   "approach": "Dampak kampanye dihitung dengan pembobotan doubly robust terhadap pelanggan yang mirip, lalu diuji plasebo pada 6 minggu sebelum kampanye. Elastisitas harga dibandingkan per produk dengan dirinya sendiri, prediksi kupon diuji pada kampanye sesudah Oktober, dan alokasi diskon dioptimasi dengan batas 5% per kategori.",
+   "resultTitle": "Dampak kampanye belum terbukti",
+   "resultText": "Penerima kampanye belanja $33,7 lebih banyak per minggu, tetapi setelah dibandingkan dengan pelanggan yang mirip tinggal $2,4 (plasebo $2,2). Dengan anggaran diskon yang sama, penjualan 39 kategori diperkirakan naik sekitar 1,6% kalau diskon dipindah ke kategori yang lebih peka harga. Mengirim kupon ke 20% pelanggan teratas sudah menjangkau 60% penukar.",
+   "limit": "Penerima kampanye tidak dipilih acak, modal barang tidak ada di data sehingga angka laba memakai asumsi, dan datanya satu jaringan toko di Amerika tahun 2017. Yang bisa dipakai adalah caranya, bukan angkanya."
+  }
+ },
+ {
+  "id": "kredit",
+  "rank": 2,
+  "lane": "bi",
+  "date": "2026-12",
+  "dateLabel": "Desember 2026",
+  "title": "Strategi Kredit UMKM",
+  "summary": "Pinjaman mana yang sebaiknya disetujui dan kapan aturan perlu diperketat, dari 899 ribu pinjaman usaha kecil di Amerika, termasuk yang cair menjelang krisis 2008.",
+  "metric": "$11 jt → $178 jt",
+  "metricNote": "perkiraan laba pinjaman 2006-2008 kalau 40% pemohon berskor terendah ditolak. Plafon yang hilang hanya 9%.",
+  "tech": [
+   "dbt",
+   "DuckDB",
+   "Scorecard",
+   "Tableau"
+  ],
+  "live": true,
+  "image": "assets/projects/kredit-dashboard.webp",
+  "facts": [
+   [
+    "Data",
+    "899 ribu pinjaman usaha kecil"
+   ],
+   [
+    "Metode",
+    "dbt, cek kebocoran, scorecard"
+   ],
+   [
+    "Alat",
+    "DuckDB, Python, Tableau"
+   ]
+  ],
+  "detail": {
+   "category": "Dashboard Tableau · Credit Risk · Data Warehouse",
+   "repo": "https://github.com/BIMASENA14-CODE/strategi-kredit-umkm",
+   "demo": "https://public.tableau.com/app/profile/bima.sena/viz/dashboard_kredit/3Strategi",
+   "demoLabel": "Buka dashboard Tableau",
+   "sheet": "https://github.com/BIMASENA14-CODE/strategi-kredit-umkm/blob/HEAD/hasil/model_keuangan_kredit.xlsx",
+   "media": [
+    {
+     "src": "assets/projects/kredit-dashboard.webp",
+     "alt": "Dashboard Tableau Strategi Kredit UMKM",
+     "caption": "Dashboard Tableau: kapan aturan diperketat, dan siapa yang terdampak"
+    },
+    {
+     "src": "assets/projects/kredit-macet.webp",
+     "alt": "Pinjaman yang lebih baru macet lebih cepat",
+     "caption": "Pinjaman yang lebih baru macet lebih cepat"
+    },
+    {
+     "src": "assets/projects/kredit-kebocoran.webp",
+     "alt": "Cek kebocoran data pada kolom tenor",
+     "caption": "Kolom tenor membocorkan jawaban"
+    },
+    {
+     "src": "assets/projects/kredit-scorecard.webp",
+     "alt": "Hasil scorecard",
+     "caption": "Scorecard: urutan risiko benar, besarnya meleset"
+    },
+    {
+     "src": "assets/projects/kredit-strategi.webp",
+     "alt": "Perbandingan strategi persetujuan",
+     "caption": "Perbandingan aturan persetujuan"
+    }
+   ],
+   "data": "899.164 pinjaman usaha kecil di Amerika (Li, Mickel, dan Taylor, 2018). Dibersihkan dengan dbt dan DuckDB menjadi satu tabel fakta dan dua tabel dimensi dengan 15 uji kualitas, tersisa 688.362 pinjaman.",
+   "approach": "Cek kebocoran data (kolom tenor berubah setelah pinjaman macet, AUC 0,96 palsu turun ke sekitar 0,6), scorecard regresi logistik dengan WoE yang dilatih pada pinjaman 2001-2003, alarm macet dini, lalu model keuangan Excel dan dashboard Tableau.",
+   "resultTitle": "Tolak 40% pemohon berskor terendah",
+   "resultText": "Perkiraan laba pinjaman 2006-2008 naik dari $11 juta ke $178 juta dengan plafon yang hilang hanya 9%. Harga sosialnya: aturan itu menolak 75% pemohon pinjaman di bawah $25 ribu. Laba awal juga bisa menipu: lima tahun pertama terlihat untung $210 juta, tetapi akhirnya rugi $66 juta di skenario krisis.",
+   "limit": "Hanya pinjaman yang sudah disetujui dan selesai yang ada di data. Bunga dan biaya adalah asumsi, dan kondisi Amerika 1995-2010 berbeda dengan Indonesia, jadi yang bisa dipakai adalah caranya."
+  }
+ },
+ {
   "id": "dashboard",
+  "rank": 3,
+  "facts": [["Data", "BACI 2017–2024, 19.049 pasangan"], ["Metode", "Gravity PPML dan skor 0–100"], ["Alat", "Streamlit, DuckDB, Python"]],
   "lane": "bi",
   "date": "2026-11",
   "dateLabel": "November 2026",
@@ -37,6 +182,8 @@ window.PROJECTS = [
  },
  {
   "id": "stok",
+  "rank": 4,
+  "facts": [["Data", "Online Retail II, 4.700 barang"], ["Metode", "Backtest 5 model dan EOQ"], ["Alat", "Streamlit, Python"]],
   "lane": "bi",
   "date": "2026-11",
   "dateLabel": "November 2026",
@@ -332,12 +479,12 @@ window.PROJECTS = [
 ];
 
 window.LANES = [
-  { id: "bi",    label: "Dashboard & BI",   color: "#2B4FE0" },
-  { id: "ts",    label: "Peramalan",        color: "#E9A100", text: "#A56C00" },
-  { id: "cv",    label: "Computer Vision",  color: "#0E9F8E", text: "#0A7F71" },
-  { id: "nlp",   label: "NLP",              color: "#D12F6D" },
-  { id: "graph", label: "Graf",             color: "#6E4BE0" },
-  { id: "ux",    label: "UI/UX",            color: "#E4572E", text: "#C2421A" }
+  { id: "bi", folder: "dashboard-bi", ext: ".dashboard",    label: "Dashboard & BI",   color: "#2B4FE0" },
+  { id: "ts", folder: "peramalan", ext: ".forecast",    label: "Peramalan",        color: "#E9A100", text: "#A56C00" },
+  { id: "cv", folder: "computer-vision", ext: ".model",    label: "Computer Vision",  color: "#0E9F8E", text: "#0A7F71" },
+  { id: "nlp", folder: "nlp", ext: ".model",   label: "NLP",              color: "#D12F6D" },
+  { id: "graph", folder: "graf", ext: ".graph", label: "Graf",             color: "#6E4BE0" },
+  { id: "ux", folder: "ui-ux", ext: ".fig",    label: "UI/UX",            color: "#E4572E", text: "#C2421A" }
 ];
 
 window.MARKERS = [
@@ -390,10 +537,10 @@ window.WORKFLOW = [
 
 window.SKILLS = [
   { group: "Bahasa utama", items: ["Python", "R (Statistik)", "SQL"] },
-  { group: "Analitik & BI", items: ["Data Analysis", "Interactive Dashboard", "Data Warehouse & ETL", "Storytelling"] },
+  { group: "Analitik & BI", items: ["Dashboard Tableau & Streamlit", "Data warehouse (dbt, DuckDB)", "Analisis promosi dan kredit", "Storytelling dengan data"] },
   { group: "Machine learning", items: ["Classification", "Time Series", "Computer Vision", "NLP", "Clustering"] },
-  { group: "Perangkat", items: ["Streamlit", "DuckDB", "Neo4j", "Jupyter", "R Studio", "GitHub"] },
-  { group: "Sedang didalami", items: ["Tableau", "Power BI", "Graph Data Science", "IndoBERT"] },
+  { group: "Perangkat", items: ["Tableau", "dbt", "Streamlit", "DuckDB", "Neo4j", "Jupyter", "R Studio", "GitHub"] },
+  { group: "Sedang didalami", items: ["Power BI", "Graph Data Science", "IndoBERT"] },
   { group: "Soft skill", items: ["Problem Solving", "Communication"] }
 ];
 
@@ -406,6 +553,6 @@ window.SERVICES = [
   { title: "Vision, language & graph", color: "#7A3CF0", ink: "#fff", icon: "vision",
     items: ["Computer Vision", "NLP", "Graph Data Science", "Neo4j"] },
   { title: "Code & tools", color: "#19B96B", ink: "#fff", icon: "code",
-    items: ["Python", "R (Statistik)", "SQL", "Streamlit", "DuckDB", "Jupyter", "GitHub"] }
+    items: ["Python", "R (Statistik)", "SQL", "Tableau", "dbt", "DuckDB", "GitHub"] }
 ];
-window.LEARNING = ["Tableau", "Power BI", "Graph Data Science", "IndoBERT"];
+window.LEARNING = ["Power BI", "Graph Data Science", "IndoBERT"];
