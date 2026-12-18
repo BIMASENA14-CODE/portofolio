@@ -103,7 +103,7 @@
       node.textContent = full.slice(0, index);
       if (index < full.length) setTimeout(step, 85);
     }
-    setTimeout(step, 2900);
+    setTimeout(step, 1500);
   }
 
   var SQL = [
@@ -136,22 +136,7 @@
         setTimeout(function () { run.classList.remove("press"); rset.classList.add("show"); }, 220);
       }, 450);
     }
-    setTimeout(function () { code.classList.add("typing"); tick(); }, 4100);
-  }
-
-  function setupParallax() {
-    var strokes = byId("strokes");
-    if (reduceMotion) return;
-    var ticking = false;
-    window.addEventListener("scroll", function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var y = window.scrollY;
-        if (y < 1400) strokes.style.transform = "translate3d(0," + (y * 0.2).toFixed(1) + "px,0)";
-        ticking = false;
-      });
-    }, { passive: true });
+    setTimeout(function () { code.classList.add("typing"); tick(); }, 2300);
   }
 
   var TICKER = ["fct_pinjaman", "dim_sektor", "dim_wilayah", "dashboard_promosi.twbx", "dashboard_kredit.twbx",
@@ -698,6 +683,27 @@
   /* ------------------------------------------------------------------ */
   /* Kursor kedua, dock, salin email                                     */
   /* ------------------------------------------------------------------ */
+  function setupHeaderTone() {
+    var header = document.querySelector(".top");
+    var lights = Array.prototype.slice.call(document.querySelectorAll(".world.light"));
+    if (!header || !lights.length) return;
+    var waiting = false;
+    function check() {
+      waiting = false;
+      var onLight = lights.some(function (box) {
+        var r = box.getBoundingClientRect();
+        return r.top <= 34 && r.bottom >= 34;
+      });
+      header.classList.toggle("on-light", onLight);
+    }
+    window.addEventListener("scroll", function () {
+      if (waiting) return;
+      waiting = true;
+      requestAnimationFrame(check);
+    }, { passive: true });
+    check();
+  }
+
   function setupGhost() {
     if (reduceMotion || window.matchMedia("(hover: none)").matches) return;
     var ghost = byId("ghost");
@@ -761,9 +767,9 @@
   buildStack();
   buildJourney();
   buildFolders();
-  setupParallax();
   setupReveal();
   setupGhost();
+  setupHeaderTone();
   setupDock();
   setupCopy();
 
